@@ -17,6 +17,7 @@ def get_rules(current_state, rt_mm):
     matcher_rewriter = RuleMatcherRewriter(current_state, rt_mm, rt_mm_ramified)
 
     rules_names_grouped_by_priority = [
+        ["fight_hero_loses", "fight_hero_wins"],
         ["advance_time"]
     ]
     rules = [

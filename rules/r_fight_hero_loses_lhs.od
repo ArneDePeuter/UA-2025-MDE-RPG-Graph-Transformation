@@ -1,0 +1,19 @@
+aMonster:RAM_Monster {
+    RAM_lives = ```
+        monster_lives = get_value(this);
+        hero_lives = get_slot_value(
+            get_all_instances("Hero")[0][1],
+            "lives"
+        );
+        return hero_lives < monster_lives;
+    ```;
+}
+
+aHero:RAM_Hero {
+    RAM_lives = `True`;
+}
+
+aTile:RAM_Tile
+
+aHeroLocatedOnaTile:RAM_locatedOn( aHero -> aTile )
+aMonsterLocatedOnaTile:RAM_locatedOn( aMonster -> aTile )

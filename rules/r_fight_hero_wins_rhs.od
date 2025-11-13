@@ -1,0 +1,12 @@
+aMonster:RAM_Monster {
+    RAM_lives = `get_value(this) - 1`;
+}
+
+aHero:RAM_Hero {
+    RAM_lives = `get_value(this)`;
+}
+
+aTile:RAM_Tile
+
+aHeroLocatedOnaTile:RAM_locatedOn( aHero -> aTile )
+aMonsterLocatedOnaTile:RAM_locatedOn( aMonster -> aTile )
