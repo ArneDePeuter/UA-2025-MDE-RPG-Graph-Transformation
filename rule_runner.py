@@ -84,7 +84,11 @@ def render_text(od: ODAPI):
     world_state_name, world_state = od.get_all_instances("WorldState")[0]
     collected_points = od.get_slot_value(world_state, "collected_points")
 
+    clock = od.get_all_instances("Clock")[0][1]
+    time = od.get_slot_value(clock, "time")
+
     txt = ""
+    txt += f"Time: {time}\n"
     txt += f"Level: {level_name}\n"
     txt += ">------------------<\n"
     txt += f"Hero Lives: {hero_lives}\n"
