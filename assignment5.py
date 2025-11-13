@@ -16,13 +16,15 @@ def get_rules(current_state, rt_mm):
     rt_mm_ramified = ramify(current_state, rt_mm)
     matcher_rewriter = RuleMatcherRewriter(current_state, rt_mm, rt_mm_ramified)
 
-    # TODO: Load other rules grouped by priority, add to action generator in order of priority
-    # Start with rules_0 = ...
-    # This rule should come last!
-    rules_x = load_rules(current_state, get_filename, rt_mm_ramified,
-                         ['advance_time'])
+    rules_names_grouped_by_priority = [
+        ["advance_time"]
+    ]
+    rules = [
+        load_rules(current_state, get_filename, rt_mm_ramified, rule_names)
+        for rule_names in rules_names_grouped_by_priority
+    ]
 
-    return PriorityActionGenerator(matcher_rewriter, [rules_x])
+    return PriorityActionGenerator(matcher_rewriter, rules)
 
 
 class TerminationCondition:
@@ -30,9 +32,28 @@ class TerminationCondition:
         self.state = state
         self.rt_mm_ramified = ramify(state, rt_mm)
 
-        # Dict in the format "cause": "pattern"
         patterns_cs = {
-            # TODO: Put the patterns for your termination conditions here
+            "The hero has no more lives.": 
+            """
+            aHero : RAM_Hero {
+                condition = ```
+                    get_slot_value(this, "lives") <= 0
+                ```;
+            }
+            """,
+            "All Objectives have been collected.":
+            """
+            aHero : RAM_Hero {
+                condition = ```
+                    n_collected_objectives = sum([
+                        1 for l in get_outgoing(this, "collectedItem") 
+                        if get_type_name(get_target(l)) == "Objective"
+                    ]);
+                    n_all_objectives = len(get_all_instances("Objective"));
+                    n_collected_objectives == n_all_objectives
+                ```;
+            }
+            """
         }
 
         self.patterns = {cause: parse_od(state, pattern_cs, self.rt_mm_ramified)
