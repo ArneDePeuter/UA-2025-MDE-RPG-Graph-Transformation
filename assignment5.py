@@ -17,6 +17,11 @@ def get_rules(current_state, rt_mm):
     matcher_rewriter = RuleMatcherRewriter(current_state, rt_mm, rt_mm_ramified)
 
     rules_names_grouped_by_priority = [
+        ["move_hero"],
+        ["use_door"],
+        ["hero_on_objective"],
+        ["hero_on_trap", "hero_on_item"],
+        ["move_monster"],
         ["fight_hero_loses", "fight_hero_wins"],
         ["advance_time"]
     ]

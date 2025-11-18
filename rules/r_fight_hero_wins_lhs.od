@@ -17,3 +17,7 @@ aTile:RAM_Tile
 
 aHeroLocatedOnaTile:RAM_locatedOn( aHero -> aTile )
 aMonsterLocatedOnaTile:RAM_locatedOn( aMonster -> aTile )
+
+worldState:RAM_WorldState {
+    RAM_fought = `get_value(this) == False`;
+}

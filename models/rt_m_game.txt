@@ -1,5 +1,5 @@
 clock:Clock { time = 0; }
-worldState:WorldState { collected_points = 0; }
+worldState:WorldState { collected_points = 0; trap_applied = False; fought=False; }
 worldStateBelongsTo1:worldStateBelongsTo (worldState -> world)
 
 heroState:CreatureState { moved = False; }

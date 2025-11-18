@@ -1,0 +1,9 @@
+aHero:RAM_Hero
+aTile:RAM_StandardTile
+anItem:RAM_Item
+
+aHeroLocatedOnaTile:RAM_locatedOn( aHero -> aTile )
+
+anItemIsOnATile:RAM_isOn( anItem -> aTile )
+
+

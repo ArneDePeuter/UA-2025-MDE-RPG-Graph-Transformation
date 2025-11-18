@@ -1,0 +1,13 @@
+aHero:RAM_Hero
+
+aTile:RAM_Tile
+nextTile:RAM_Tile {
+    condition = `get_type_name(this) != "Obstacle"`;
+}
+aTileAdjacentToNextTile:RAM_adjacentTo(aTile -> nextTile)
+aHeroLocatedOnaTile:RAM_locatedOn( aHero -> aTile )
+
+heroState:RAM_CreatureState {
+    RAM_moved = `get_value(this) == False`;
+}
+heroStateBelongsToAHero:RAM_creatureStateBelongsTo(heroState -> aHero)

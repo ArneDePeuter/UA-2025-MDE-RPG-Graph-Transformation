@@ -1,0 +1,9 @@
+aHero:RAM_Hero
+aDoor:RAM_Door
+otherDoor:RAM_Door
+aDoorKey:RAM_Key
+
+aDoorHasADoorKey:RAM_hasA( aDoor -> aDoorKey)
+aHerocollectedADoorKey:RAM_collectedItem(aHero -> aDoorKey)
+aHeroOnotherDoor:RAM_locatedOn(aHero -> otherDoor)
+aDoorisConnectedToOtherDoor:RAM_isConnectedTo(aDoor -> otherDoor)

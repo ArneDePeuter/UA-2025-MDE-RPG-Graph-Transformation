@@ -1,0 +1,23 @@
+aHero:RAM_Hero
+aMonster:RAM_Monster {
+    RAM_lives = `get_value(this) > 0`;
+}
+
+aTile:RAM_Tile
+nextTile:RAM_Tile {
+    condition = `get_type_name(this) != "Obstacle"`;
+}
+aTileAdjacentToNextTile:RAM_adjacentTo(aTile -> nextTile)
+aMonsterLocatedOnaTile:RAM_locatedOn( aMonster -> aTile )
+
+anotherTile:RAM_Tile
+aHeroLocatedOnanotherTile:RAM_locatedOn( aHero -> anotherTile )
+
+aLevel:RAM_Level
+aLevelHasATile:RAM_hasTile( aLevel -> aTile )
+aLevelHasAnotherTile:RAM_hasTile( aLevel -> anotherTile )
+
+monsterState:RAM_CreatureState {
+    RAM_moved = `get_value(this) == False`;
+}
+monsterStateBelongsToAMonster:RAM_creatureStateBelongsTo(monsterState -> aMonster)

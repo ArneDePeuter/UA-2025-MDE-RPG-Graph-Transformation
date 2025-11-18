@@ -1,0 +1,15 @@
+aHero:RAM_Hero
+aTile:RAM_StandardTile
+anObjective:RAM_Objective {
+    RAM_points = ```
+        _, w = get_all_instances("WorldState")[0];
+        set_slot_value(w, "collected_points", get_slot_value(w, "collected_points") + get_value(this));
+        get_value(this);
+    ```;
+}
+
+aHeroLocatedOnaTile:RAM_locatedOn( aHero -> aTile )
+
+anObjectiveIsCollected:RAM_collectedItem(aHero -> anObjective)
+
+

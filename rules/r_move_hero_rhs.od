@@ -1,0 +1,11 @@
+aHero:RAM_Hero
+
+aTile:RAM_Tile
+nextTile:RAM_Tile
+aTileAdjacentToNextTile:RAM_adjacentTo(aTile -> nextTile)
+aHeroLocatedOnNextTile:RAM_locatedOn( aHero -> nextTile )
+
+heroState:RAM_CreatureState {
+    RAM_moved = `True`;
+}
+heroStateBelongsToAHero:RAM_creatureStateBelongsTo(heroState -> aHero)

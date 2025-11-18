@@ -1,0 +1,11 @@
+aHero:RAM_Hero
+aTile:RAM_StandardTile
+anObjective:RAM_Objective {
+    RAM_points = `True`;
+}
+
+aHeroLocatedOnaTile:RAM_locatedOn( aHero -> aTile )
+
+anObjectiveIsOnATile:RAM_isOn( anObjective -> aTile )
+
+

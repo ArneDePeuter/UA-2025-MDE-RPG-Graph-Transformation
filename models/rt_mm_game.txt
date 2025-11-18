@@ -31,6 +31,16 @@ WorldState_collected_points:AttributeLink (WorldState -> Integer) {
     optional = False;
 }
 
+WorldState_trap_applied:AttributeLink (WorldState -> Boolean) {
+    name = "trap_applied";
+    optional = False;
+}
+
+WorldState_fought:AttributeLink (WorldState -> Boolean) {
+    name = "fought";
+    optional = False;
+}
+
 CreatureState_moved:AttributeLink (CreatureState -> Boolean) {
     name = "moved";
     optional = False;
